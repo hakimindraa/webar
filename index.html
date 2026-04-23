@@ -33,20 +33,20 @@
     vr-mode-ui="enabled: false"
     device-orientation-permission-ui="enabled: false">
 
-    <a-assets>
+    <a-assets timeout="30000">
       <!-- Coffee Models -->
-      <a-asset-item id="kopi-susu" src="./kopi-susu.glb"></a-asset-item>
-      <a-asset-item id="kopi-arena" src="./kopi-arena.glb"></a-asset-item>
-      <a-asset-item id="butterscotch" src="./butterscotch.glb"></a-asset-item>
-      <a-asset-item id="americano" src="./americano.glb"></a-asset-item>
-      <a-asset-item id="apple-americano" src="./apple-americano.glb"></a-asset-item>
-      <a-asset-item id="kopi-caramel" src="./kopi-caramel.glb"></a-asset-item>
+      <a-asset-item id="kopi-susu" src="./kopi-susu.glb" preload="auto"></a-asset-item>
+      <a-asset-item id="kopi-arena" src="./kopi-arena.glb" preload="auto"></a-asset-item>
+      <a-asset-item id="butterscotch" src="./butterscotch.glb" preload="auto"></a-asset-item>
+      <a-asset-item id="americano" src="./americano.glb" preload="auto"></a-asset-item>
+      <a-asset-item id="apple-americano" src="./apple-americano.glb" preload="auto"></a-asset-item>
+      <a-asset-item id="kopi-caramel" src="./kopi-caramel.glb" preload="auto"></a-asset-item>
       
       <!-- Non Coffee Models -->
-      <a-asset-item id="matcha" src="./matcha.glb"></a-asset-item>
-      <a-asset-item id="red-velvet" src="./red-velvet.glb"></a-asset-item>
-      <a-asset-item id="coklat" src="./coklat.glb"></a-asset-item>
-      <a-asset-item id="lychee-tea" src="./lychee-tea.glb"></a-asset-item>
+      <a-asset-item id="matcha" src="./matcha.glb" preload="auto"></a-asset-item>
+      <a-asset-item id="red-velvet" src="./red-velvet.glb" preload="auto"></a-asset-item>
+      <a-asset-item id="coklat" src="./coklat.glb" preload="auto"></a-asset-item>
+      <a-asset-item id="lychee-tea" src="./lychee-tea.glb" preload="auto"></a-asset-item>
     </a-assets>
 
     <a-camera position="0 0 0" look-controls="enabled: false" cursor="rayOrigin: mouse"></a-camera>
@@ -146,22 +146,84 @@
   </a-scene>
 
   <script>
-    // Hide loading message when scene is loaded
-    document.querySelector('a-scene').addEventListener('loaded', function () {
-      document.getElementById('loading').style.display = 'none';
+    const loadingEl = document.getElementById('loading');
+    let assetsLoaded = false;
+    let sceneReady = false;
+
+    // Track asset loading progress
+    const sceneEl = document.querySelector('a-scene');
+    const assetsEl = document.querySelector('a-assets');
+    
+    // Update loading message
+    function updateLoading(message) {
+      loadingEl.innerHTML = message;
+      console.log(message);
+    }
+
+    // Asset loading events
+    if (assetsEl) {
+      assetsEl.addEventListener('loaded', function () {
+        assetsLoaded = true;
+        updateLoading('Assets loaded! Starting AR...');
+        console.log('All assets loaded successfully');
+      });
+
+      assetsEl.addEventListener('timeout', function () {
+        updateLoading('Some assets took too long. Starting anyway...');
+        console.warn('Asset loading timeout - continuing');
+        assetsLoaded = true;
+      });
+    }
+
+    // Scene loaded
+    sceneEl.addEventListener('loaded', function () {
+      sceneReady = true;
+      updateLoading('Scene ready! Initializing camera...');
+      console.log('Scene loaded');
+      
+      // Hide loading after a short delay
+      setTimeout(() => {
+        loadingEl.style.display = 'none';
+      }, 1000);
     });
 
     // Start AR when ready
-    const sceneEl = document.querySelector('a-scene');
     sceneEl.addEventListener('renderstart', function () {
-      const arSystem = sceneEl.systems["mindar-image-system"];
-      arSystem.start();
+      updateLoading('Starting AR tracking...');
+      try {
+        const arSystem = sceneEl.systems["mindar-image-system"];
+        if (arSystem) {
+          arSystem.start();
+          console.log('AR system started');
+        }
+      } catch (e) {
+        console.error('Error starting AR:', e);
+        updateLoading('Error starting AR: ' + e.message);
+      }
     });
 
     // Error handling
     window.addEventListener('error', function(e) {
-      console.error('Error:', e.message);
-      document.getElementById('loading').innerHTML = 'Error loading AR. Check console for details.';
+      console.error('Error:', e.message, e.filename, e.lineno);
+      updateLoading('Error: ' + e.message + '<br>Check if all files are uploaded to GitHub');
+    });
+
+    // Timeout fallback - if nothing happens in 15 seconds
+    setTimeout(() => {
+      if (!assetsLoaded && !sceneReady) {
+        updateLoading('Loading is taking longer than expected...<br>Please check your internet connection');
+      }
+    }, 15000);
+
+    // Log when models fail to load
+    document.querySelectorAll('a-gltf-model').forEach((model, index) => {
+      model.addEventListener('model-error', function(e) {
+        console.error('Model failed to load:', model.getAttribute('src'), e);
+      });
+      
+      model.addEventListener('model-loaded', function() {
+        console.log('Model loaded successfully:', model.getAttribute('src'));
+      });
     });
   </script>
 </body>
