@@ -1,34 +1,74 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.1.4/dist/mindar-image-aframe.prod.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AR Menu Scanner</title>
+  <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.0/dist/mindar-image-aframe.prod.js"></script>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+    }
+    #loading {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: Arial, sans-serif;
+      font-size: 18px;
+      color: #333;
+      z-index: 1000;
+    }
+  </style>
 </head>
 <body>
+  <div id="loading">Loading AR Experience...</div>
+
   <a-scene 
-    mindar-image="imageTargetSrc: targets.mind; autoStart: true;"
+    mindar-image="imageTargetSrc: ./targets.mind; autoStart: false; uiScanning: yes; uiLoading: yes;"
     color-space="sRGB"
-    embedded
-    loading-screen="enabled: false"
+    renderer="colorManagement: true, physicallyCorrectLights"
     vr-mode-ui="enabled: false"
     device-orientation-permission-ui="enabled: false">
 
     <a-assets>
-      <a-asset-item id="model" src="model.glb"></a-asset-item>
+      <a-asset-item id="menuModel" src="./model.glb"></a-asset-item>
     </a-assets>
 
-    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+    <a-camera position="0 0 0" look-controls="enabled: false" cursor="rayOrigin: mouse"></a-camera>
 
     <a-entity mindar-image-target="targetIndex: 0">
       <a-gltf-model 
-        src="#model"
-        scale="0.3 0.3 0.3"
-        position="0 0 0">
+        src="#menuModel"
+        rotation="0 0 0"
+        position="0 0 0"
+        scale="0.5 0.5 0.5"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
       </a-gltf-model>
     </a-entity>
 
-    <a-box color="red" position="0 0 -1"></a-box>
-
   </a-scene>
+
+  <script>
+    // Hide loading message when scene is loaded
+    document.querySelector('a-scene').addEventListener('loaded', function () {
+      document.getElementById('loading').style.display = 'none';
+    });
+
+    // Start AR when ready
+    const sceneEl = document.querySelector('a-scene');
+    sceneEl.addEventListener('renderstart', function () {
+      const arSystem = sceneEl.systems["mindar-image-system"];
+      arSystem.start();
+    });
+
+    // Error handling
+    window.addEventListener('error', function(e) {
+      console.error('Error:', e.message);
+      document.getElementById('loading').innerHTML = 'Error loading AR. Check console for details.';
+    });
+  </script>
 </body>
 </html>
