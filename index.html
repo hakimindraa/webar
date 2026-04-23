@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AR Menu Scanner</title>
+  <title>AR Menu Seruni Kopi</title>
   <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.0/dist/mindar-image-aframe.prod.js"></script>
   <style>
@@ -24,7 +24,7 @@
   </style>
 </head>
 <body>
-  <div id="loading">Loading AR Experience...</div>
+  <div id="loading">Loading AR Menu...</div>
 
   <a-scene 
     mindar-image="imageTargetSrc: ./targets.mind; autoStart: false; uiScanning: yes; uiLoading: yes;"
@@ -34,19 +34,113 @@
     device-orientation-permission-ui="enabled: false">
 
     <a-assets>
-      <a-asset-item id="menuModel" src="./model.glb"></a-asset-item>
+      <!-- Coffee Models -->
+      <a-asset-item id="kopi-susu" src="./kopi-susu.glb"></a-asset-item>
+      <a-asset-item id="kopi-arena" src="./kopi-arena.glb"></a-asset-item>
+      <a-asset-item id="butterscotch" src="./butterscotch.glb"></a-asset-item>
+      <a-asset-item id="americano" src="./americano.glb"></a-asset-item>
+      <a-asset-item id="apple-americano" src="./apple-americano.glb"></a-asset-item>
+      <a-asset-item id="kopi-caramel" src="./kopi-caramel.glb"></a-asset-item>
+      
+      <!-- Non Coffee Models -->
+      <a-asset-item id="matcha" src="./matcha.glb"></a-asset-item>
+      <a-asset-item id="red-velvet" src="./red-velvet.glb"></a-asset-item>
+      <a-asset-item id="coklat" src="./coklat.glb"></a-asset-item>
+      <a-asset-item id="lychee-tea" src="./lychee-tea.glb"></a-asset-item>
     </a-assets>
 
     <a-camera position="0 0 0" look-controls="enabled: false" cursor="rayOrigin: mouse"></a-camera>
 
     <a-entity mindar-image-target="targetIndex: 0">
-      <a-gltf-model 
-        src="#menuModel"
-        rotation="0 0 0"
-        position="0 0 0"
-        scale="0.5 0.5 0.5"
-        animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
-      </a-gltf-model>
+      
+      <!-- Header: SERUNI KOPI -->
+      <a-text value="SERUNI KOPI" position="0 1.2 0" align="center" color="#8B4513" width="2"></a-text>
+      
+      <!-- COFFEE Section -->
+      <a-text value="COFFEE" position="-0.8 0.9 0" align="left" color="#D2691E" width="1.5"></a-text>
+      
+      <!-- Row 1: Kopi Susu, Kopi Arena, Butterscotch -->
+      <a-entity position="-0.8 0.5 0">
+        <a-gltf-model src="#kopi-susu" scale="0.12 0.12 0.12" rotation="0 0 0"></a-gltf-model>
+        <a-circle color="#C8E600" radius="0.08" position="0.15 0.2 0"></a-circle>
+        <a-text value="10K" position="0.15 0.2 0.01" align="center" color="#000" width="0.5"></a-text>
+        <a-text value="Kopi Susu" position="0 -0.25 0" align="center" color="#FFF" width="0.6"></a-text>
+      </a-entity>
+
+      <a-entity position="0 0.5 0">
+        <a-gltf-model src="#kopi-arena" scale="0.12 0.12 0.12" rotation="0 0 0"></a-gltf-model>
+        <a-circle color="#C8E600" radius="0.08" position="0.15 0.2 0"></a-circle>
+        <a-text value="12K" position="0.15 0.2 0.01" align="center" color="#000" width="0.5"></a-text>
+        <a-text value="Kopi Arena" position="0 -0.25 0" align="center" color="#FFF" width="0.6"></a-text>
+      </a-entity>
+
+      <a-entity position="0.8 0.5 0">
+        <a-gltf-model src="#butterscotch" scale="0.12 0.12 0.12" rotation="0 0 0"></a-gltf-model>
+        <a-circle color="#C8E600" radius="0.08" position="0.15 0.2 0"></a-circle>
+        <a-text value="13K" position="0.15 0.2 0.01" align="center" color="#000" width="0.5"></a-text>
+        <a-plane color="#000" width="0.15" height="0.08" position="0.15 0.1 0"></a-plane>
+        <a-text value="NEW" position="0.15 0.1 0.01" align="center" color="#C8E600" width="0.4"></a-text>
+        <a-text value="Kopi Butterscotch" position="0 -0.25 0" align="center" color="#FFF" width="0.6"></a-text>
+      </a-entity>
+
+      <!-- Row 2: Americano, Apple Americano, Kopi Caramel -->
+      <a-entity position="-0.8 -0.1 0">
+        <a-gltf-model src="#americano" scale="0.12 0.12 0.12" rotation="0 0 0"></a-gltf-model>
+        <a-circle color="#C8E600" radius="0.08" position="0.15 0.2 0"></a-circle>
+        <a-text value="10K" position="0.15 0.2 0.01" align="center" color="#000" width="0.5"></a-text>
+        <a-text value="Americano" position="0 -0.25 0" align="center" color="#FFF" width="0.6"></a-text>
+      </a-entity>
+
+      <a-entity position="0 -0.1 0">
+        <a-gltf-model src="#apple-americano" scale="0.12 0.12 0.12" rotation="0 0 0"></a-gltf-model>
+        <a-circle color="#C8E600" radius="0.08" position="0.15 0.2 0"></a-circle>
+        <a-text value="15K" position="0.15 0.2 0.01" align="center" color="#000" width="0.5"></a-text>
+        <a-text value="Apple Americano" position="0 -0.25 0" align="center" color="#FFF" width="0.6"></a-text>
+      </a-entity>
+
+      <a-entity position="0.8 -0.1 0">
+        <a-gltf-model src="#kopi-caramel" scale="0.12 0.12 0.12" rotation="0 0 0"></a-gltf-model>
+        <a-circle color="#C8E600" radius="0.08" position="0.15 0.2 0"></a-circle>
+        <a-text value="13K" position="0.15 0.2 0.01" align="center" color="#000" width="0.5"></a-text>
+        <a-text value="Kopi Caramel" position="0 -0.25 0" align="center" color="#FFF" width="0.6"></a-text>
+      </a-entity>
+
+      <!-- NON COFFEE Section -->
+      <a-text value="NON COFFEE" position="-0.8 -0.4 0" align="left" color="#D2691E" width="1.5"></a-text>
+
+      <!-- Row 3: Matcha, Red Velvet, Coklat, Lychee Tea -->
+      <a-entity position="-0.9 -0.8 0">
+        <a-gltf-model src="#matcha" scale="0.12 0.12 0.12" rotation="0 0 0"></a-gltf-model>
+        <a-circle color="#C8E600" radius="0.08" position="0.15 0.2 0"></a-circle>
+        <a-text value="15K" position="0.15 0.2 0.01" align="center" color="#000" width="0.5"></a-text>
+        <a-text value="Matcha" position="0 -0.25 0" align="center" color="#FFF" width="0.6"></a-text>
+      </a-entity>
+
+      <a-entity position="-0.3 -0.8 0">
+        <a-gltf-model src="#red-velvet" scale="0.12 0.12 0.12" rotation="0 0 0"></a-gltf-model>
+        <a-circle color="#C8E600" radius="0.08" position="0.15 0.2 0"></a-circle>
+        <a-text value="15K" position="0.15 0.2 0.01" align="center" color="#000" width="0.5"></a-text>
+        <a-text value="Red Velvet" position="0 -0.25 0" align="center" color="#FFF" width="0.6"></a-text>
+      </a-entity>
+
+      <a-entity position="0.3 -0.8 0">
+        <a-gltf-model src="#coklat" scale="0.12 0.12 0.12" rotation="0 0 0"></a-gltf-model>
+        <a-circle color="#C8E600" radius="0.08" position="0.15 0.2 0"></a-circle>
+        <a-text value="15K" position="0.15 0.2 0.01" align="center" color="#000" width="0.5"></a-text>
+        <a-text value="Coklat" position="0 -0.25 0" align="center" color="#FFF" width="0.6"></a-text>
+      </a-entity>
+
+      <a-entity position="0.9 -0.8 0">
+        <a-gltf-model src="#lychee-tea" scale="0.12 0.12 0.12" rotation="0 0 0"></a-gltf-model>
+        <a-circle color="#C8E600" radius="0.08" position="0.15 0.2 0"></a-circle>
+        <a-text value="10K" position="0.15 0.2 0.01" align="center" color="#000" width="0.5"></a-text>
+        <a-text value="Lychee Tea" position="0 -0.25 0" align="center" color="#FFF" width="0.6"></a-text>
+      </a-entity>
+
+      <!-- Footer -->
+      <a-text value="Temukan Kopi Seru.ni di jalan Yos Sudarso, Batu Hitam" 
+              position="0 -1.2 0" align="center" color="#CCC" width="1.8"></a-text>
+
     </a-entity>
 
   </a-scene>
